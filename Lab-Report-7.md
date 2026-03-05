@@ -4,3 +4,11 @@
 Date Submitted: 
 
 # Introduction
+
+# Methods
+
+# Results
+
+# Discussion
+
+# Conclusion
