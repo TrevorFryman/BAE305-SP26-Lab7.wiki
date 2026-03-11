@@ -54,7 +54,101 @@ Date Submitted:
 
 ## Part 3 - Wireless Remote
 > Modify your app so that you can connect your Android phone to your robot using Bluetooth.
-1.
+1. With the area left on your breadboard, wire the HC-05 module using Figure 2 as a reference.
+> * Use pins 2 and 3 for Rx and Tx, respectively. Make sure to include the 1k Ohm - 2k Ohm voltage divider.
+<img width="597" height="354" alt="image" src="https://github.com/user-attachments/assets/ae1de89a-579b-4240-be9e-e3dadf012e53" />
+
+> Figure 2: HC-05 Wiring diagram. 
+
+2. In Arduino IDE, open up the code used to spin the motors and insert the following provided code.
+> * Be sure to pay attention to where each line of code goes. You might have to change some of the variable names to fit the code you already have.
+
+````cpp
+//---------------------------------------------------------------------------
+// INCLUDE THESE LINES AT THE BEGINNING OF THE SKETCH FILE
+#include <SoftwareSerial.h>
+
+SoftwareSerial mySerial(2, 3); // HC-05 Tx connected to Arduino #2 & HC-05 Rx to Arduino #3
+
+const byte numChars = 16;       
+char receivedChars[numChars];  // an array to store the received data
+char tempChars[numChars];
+
+char botDir[numChars] = {0};         // char type variable for the direction of the robot
+int botSpeed = 0;           //stores the speed of the whole robot
+boolean newData = false;
+
+//---------------------------------------------------------------------------
+// INCLUDE THIS LINE WITHIN THE SETUP FUNCTION
+  mySerial.begin(9600);       //Default Baud Rate for software serial communications
+
+//---------------------------------------------------------------------------
+// INCLUDE THESE LINES WITHIN THE LOOP FUNCTION BELOW THE
+// "if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard"
+// LINE
+  recvWithEndMarker();                    // Calls a function to check the software serial port
+  if (newData == true)                    // Any new data from the software serial port?
+  {
+    strcpy(tempChars, receivedChars);    // Creates a copy of the received data
+    parseData();                         // Call to a function that parses the received Data
+    botDirection = botDir;               // Assigns the direction received via softweare serial port
+    motorSpeed = botSpeed;               // Assigns the speed received via softweare serial port
+    newData = false;                     // Reset the new data flag
+    Serial.println(botDirection);        // Print new direction and speed
+    Serial.println(motorSpeed);
+  }
+
+//---------------------------------------------------------------------------
+// INCLUDE THESE TWO FUNCTIONS AT THE END OF THE SKETCH
+
+/********************************************************************************/
+void recvWithEndMarker() {
+    static byte ndx = 0;
+    char endMarker = '\n';
+    char rc;
+    while (mySerial.available() > 0 && newData == false){
+      rc = mySerial.read();
+      if (rc != endMarker) {
+        receivedChars[ndx] = rc;
+        ndx++;
+        if (ndx >= numChars){
+          ndx = numChars - 1;
+        }
+      }
+      else {
+        receivedChars[ndx] = '\0'; // terminate the string
+        ndx = 0;
+        newData = true;
+      }
+    }
+}
+/*****************************************************************************************/
+void parseData() {      // split the data into its parts
+
+    char * strtokIndx; // this is used by strtok() as an index
+    strtokIndx = strtok(tempChars," ");      // get the first part - the string
+    strcpy(botDir, strtokIndx); // copy it to messageFromPC
+ 
+    strtokIndx = strtok(NULL, "\l\n"); // this continues where the previous call left off
+    //strcpy(botSpeed, strtokIndx); // Use this line for sending speed as text
+    botSpeed = atoi(strtokIndx);     // Use this line for sending speed as an integer
+
+}
+
+````
+
+> Figure 3: Provide code to insert throughout your motor speed control code.
+3.In App Inventor 2:
+a. Create a copy of the previous MIT App Inventor project.
+b. In the Designer, add a BluetoothClient component and a ListPicker component 
+c. Replace the original serial connection button with the ListPicker. 
+d. Program the ListPicker so that it displays available paired Bluetooth devices. 
+e. Replace the serial communication blocks with Bluetooth blocks using "BluetoothClient.SendText" 
+f. Add a newline character (/n) to each command so the Arduino can detect the end of the command string. 
+g. Install the updated application on the smartphone. 
+h. Pair the phone with the HC-05 Bluetooth module. 
+4. Test the wireless control functionality.
+
 
 # Results
 
