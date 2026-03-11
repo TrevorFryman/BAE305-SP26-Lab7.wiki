@@ -138,7 +138,8 @@ void parseData() {      // split the data into its parts
 ````
 
 > Figure 3: Provide code to insert throughout your motor speed control code.
-3.In App Inventor 2:
+
+3. In App Inventor 2:
 a. Create a copy of the previous MIT App Inventor project.
 b. In the Designer, add a BluetoothClient component and a ListPicker component 
 c. Replace the original serial connection button with the ListPicker. 
