@@ -140,17 +140,28 @@ void parseData() {      // split the data into its parts
 > Figure 3: Provide code to insert throughout your motor speed control code.
 
 3. In App Inventor 2:
-a. Create a copy of the previous MIT App Inventor project.
-b. In the Designer, add a BluetoothClient component and a ListPicker component 
-c. Replace the original serial connection button with the ListPicker. 
-d. Program the ListPicker so that it displays available paired Bluetooth devices. 
-e. Replace the serial communication blocks with Bluetooth blocks using "BluetoothClient.SendText" 
-f. Add a newline character (/n) to each command so the Arduino can detect the end of the command string. 
-g. Install the updated application on the smartphone. 
-h. Pair the phone with the HC-05 Bluetooth module. 
+
+3a. Create a copy of the previous MIT App Inventor project.
+
+3b. In the Designer, add a BluetoothClient component and a ListPicker component 
+
+3c. Replace the original serial connection button with the ListPicker. 
+
+3d. Program the ListPicker to display available paired Bluetooth devices. 
+
+3e. Replace the serial communication blocks with Bluetooth blocks using "BluetoothClient.SendText" 
+
+3f. Add a newline character (/n) to each command so the Arduino can detect the end of the command string. 
+
+3g. Install the updated application on the smartphone. 
+
+3h. Pair the phone with the HC-05 Bluetooth module. 
+
 4. Test the wireless control functionality.
 
+<img width="732" height="452" alt="image" src="https://github.com/user-attachments/assets/e984b7ff-947f-4687-897e-4ca392b13dae" />
 
+> Figure 4: Given example of blocks to add for Bluetooth Control.
 # Results
 
 # Discussion
