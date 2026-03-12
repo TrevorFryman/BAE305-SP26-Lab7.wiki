@@ -168,6 +168,21 @@ void parseData() {      // split the data into its parts
 **Overall Code: Code using the motor control speed from __lab 6__ and the code provided in the lab 7 manual.**
 
 ````cpp
+//---------------------------------------------------------------------------
+
+#include <SoftwareSerial.h>   //Incudes Software to program
+
+SoftwareSerial mySerial(2, 3); // HC-05 Tx connected to Arduino #2 & HC-05 Rx to Arduino #3
+
+const byte numChars = 16;      // set a constant array value 
+char receivedChars[numChars];  // an array to store the received data
+char tempChars[numChars];      // set a temp value for numChars
+
+char botDir[numChars] = {0};         // char type variable for the direction of the robot
+int botSpeed = 0;           //stores the speed of the whole robot
+boolean newData = false;
+
+//---------------------------------------------------------------------------
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
 const int AIN2 = 12;            //control pin 2 on the motor driver for the right motor
@@ -205,7 +220,7 @@ void setup()
   pinMode(echoPin, INPUT); //set ultrasonic sensor echo input to pin 7
 
   Serial.begin(9600);   //begin serial communication with the computer
-
+  mySerial.begin(9600);       //Default Baud Rate for software serial communications
   
   //prompt the user to enter a command
   Serial.println("Enter a direction followed by a speed."); //print what to imput
@@ -226,20 +241,33 @@ void loop()
   digitalWrite(trigPin, HIGH); //pin 6 voltage on
   duration = pulseIn(echoPin, HIGH); //establish variable "duration" from pin 7 received data
   D = (duration*.0343)/2; //calculate the distance in centimeters from input of pin 7
-  delay(5000); //wait 5 seconds 
+  delay(5000); //wait 5 seconds
   Serial.println(D); //used to see if distance is printed correctly
   if (D > 10) // if under 10 cm stop motors
 
   {                                                    
     if (Serial.available() > 0) //if the user has sent a command to the RedBoard
     {
+      recvWithEndMarker();                    // Calls a function to check the software serial port
+      if (newData == true)                    // Any new data from the software in serial port?                 
+      {
+        strcpy(tempChars, receivedChars);    // Creates a copy of the received data
+        parseData();                         // Call to a function that parses the received Data
+        botDirection = botDir;               // Assigns the direction received via softweare serial port
+        speed = botSpeed;               // Assigns the speed received via softweare serial port
+        newData = false;                     // Reset the new data flag
+        Serial.println(botDirection);        // Print new direction and speed
+        Serial.println(speed);
+      }
+    
+      
       botDirection = Serial.readStringUntil(' '); //read the characters in the command until you reach the first space
       speed = Serial.readStringUntil(' '); //read the characters in the command until you reach the second space
       Serial.print(speed); //send input data to arduino for speed
       Serial.print(botDirection); //send input data to arduino for direction
       Serial.println(" "); //send output data from arduino to computer to display direction and speed
       
-      if (speed == "low"){ //if speed input is "low" set x value to 70
+      if (speed == "low"){ //if speed input is "low" set x value to 100
         x = 100;
         Serial.println(x); //print value of speed
         Serial.println(speed);
@@ -328,6 +356,40 @@ void leftMotor(int motorSpeed) //function for driving the left motor
   }
   analogWrite(PWMB, abs(motorSpeed));  //now that the motor direction is set, drive it at the entered speed
 }
+/********************************************************************************/
+void recvWithEndMarker() {
+    static byte ndx = 0;
+    char endMarker = '\n';
+    char rc;
+    while (mySerial.available() > 0 && newData == false){
+      rc = mySerial.read();
+      if (rc != endMarker) {
+        receivedChars[ndx] = rc;
+        ndx++;
+        if (ndx >= numChars){
+          ndx = numChars - 1;
+        }
+      }
+      else {
+        receivedChars[ndx] = '\0'; // terminate the string
+        ndx = 0;
+        newData = true;
+      }
+    }
+}
+/*****************************************************************************************/
+void parseData() {      // split the data into its parts
+
+    char * strtokIndx; // this is used by strtok() as an index
+    strtokIndx = strtok(tempChars," ");      // get the first part - the string
+    strcpy(botDir, strtokIndx); // copy it to messageFromPC
+ 
+    strtokIndx = strtok(NULL, "\l\n"); // this continues where the previous call left off
+    //strcpy(botSpeed, strtokIndx); // Use this line for sending speed as text
+    botSpeed = atoi(strtokIndx);     // Use this line for sending speed as an integer
+
+}
+
 ````
 # Discussion
 
