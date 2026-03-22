@@ -393,4 +393,8 @@ void parseData() {      // split the data into its parts
 ````
 # Discussion
 
+**Discussion Question: __In a previous lab, we found out the minimum speed that will move the motors.
+What is the minimum speed that will move the complete car?__**
+
+
 # Conclusion
