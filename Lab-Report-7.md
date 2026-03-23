@@ -416,4 +416,4 @@ When testing speeds with the car, we found that the minimum value input required
 
 
 # Conclusion
-In conclusion, using the app can allow us to quickly make a usable interface accessed through the smartphone. Although we did not complete the full bluetooth app connection, we can identify how using the MIT app inventor could be greatly beneficial in making an easy to use interface for the car and future project designs. 
+In conclusion, using the app can allow us to quickly make a usable interface accessed through the smartphone. Although we did not complete the full bluetooth app connection, we can identify how using the MIT app inventor could be greatly beneficial in making an easy to use interface for the car and future project designs. In the user interface for the app, a label described as "ListPicker1" was added for the bluetooth connection, but it is unclear what exactly this label is used for since it remained unnamed. Being more precise with naming and organization is something that we will have to take into greater consideration. 
