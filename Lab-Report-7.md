@@ -406,12 +406,14 @@ Image 1: App Designer user interface.
 
 Image 2-5: App Block Window
 
-
+For the App Block Window, the flow firsts starts with initializing everything to begin the process. After the variables have been initialized, the next block allows the initialization of the code sequence to happen when the button "initialize" is clicked. After that, the input position of forward, backward, left, and right are allowed to be selected via the app designer user interface. In these blocks, once the direction is set, the speed input in the user interface is read to get the car to move at a designated speed of slow, medium, or high, depending on the position of the slider. When "Stop" is clicked, then the car will stop moving. For the remaining code, we did not get it to work, nor did we complete the required steps. Time remaining for the lab cane to a close when we reached this point, so we were unable to finish and test our new app design.  
 
 # Discussion
 
 **Discussion Question: __In a previous lab, we found out the minimum speed that will move the motors.
 What is the minimum speed that will move the complete car?__**
+When testing speeds with the car, we found that the minimum value input required for our build to be 65. The added weight and friction due to the extra components on the car make the needed speed for the build to be significantly higher than just the motor itself. 
 
 
 # Conclusion
+In conclusion, using the app can allow us to quickly make a usable interface accessed through the smartphone. Although we did not complete the full bluetooth app connection, we can identify how using the MIT app inventor could be greatly beneficial in making an easy to use interface for the car and future project designs. 
