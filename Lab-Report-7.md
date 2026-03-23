@@ -392,6 +392,18 @@ void parseData() {      // split the data into its parts
 }
 
 ````
+<img width="430" height="600" alt="image" src="https://github.com/user-attachments/assets/21e35fbd-e837-44ff-a2c5-23370844c81c" />
+
+Image 1: App Designer user interface.
+
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/69528887-cc26-4ffa-b47c-b8ee26751196" />
+<img width="800" height="900" alt="image" src="https://github.com/user-attachments/assets/281998a6-8eaf-482f-af2b-10d29d2f1913" />
+<img width="800" height="900" alt="image" src="https://github.com/user-attachments/assets/1b76de44-43f7-41d9-aa98-2db02d969c4d" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d0fdf8c2-6f81-4626-9e78-13a4885eb7cf" />
+Image 2-5: App Block Window
+
+
+
 # Discussion
 
 **Discussion Question: __In a previous lab, we found out the minimum speed that will move the motors.
