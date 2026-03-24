@@ -85,15 +85,15 @@ boolean newData = false;
 
 //---------------------------------------------------------------------------
 // INCLUDE THESE LINES WITHIN THE LOOP FUNCTION BELOW THE
-// "if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard"
+// "if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard."
 // LINE
   recvWithEndMarker();                    // Calls a function to check the software serial port
   if (newData == true)                    // Any new data from the software serial port?
   {
     strcpy(tempChars, receivedChars);    // Creates a copy of the received data
     parseData();                         // Call to a function that parses the received Data
-    botDirection = botDir;               // Assigns the direction received via softweare serial port
-    motorSpeed = botSpeed;               // Assigns the speed received via softweare serial port
+    botDirection = botDir;               // Assigns the direction received via software serial port
+    motorSpeed = botSpeed;               // Assigns the speed received via software serial port
     newData = false;                     // Reset the new data flag
     Serial.println(botDirection);        // Print new direction and speed
     Serial.println(motorSpeed);
@@ -196,7 +196,7 @@ const int BIN1 = 8;           //control pin 1 on the motor driver for the left m
 const int driveTime = 20;      //this is the number of milliseconds that it takes the robot to drive 1 inch
 const int turnTime = 8;        //this is the number of milliseconds that it takes to turn the robot 1 degree
 
-String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
+String botDirection;           //the direction that the robot will drive in (this changes which direction the two motors spin in)
 String speed;               //the speed to travel in each directionconst int speedlow = 30;
 
 const int trigPin = 6; // Pin that the trig is connected to.
@@ -254,8 +254,8 @@ void loop()
       {
         strcpy(tempChars, receivedChars);    // Creates a copy of the received data
         parseData();                         // Call to a function that parses the received Data
-        botDirection = botDir;               // Assigns the direction received via softweare serial port
-        speed = botSpeed;               // Assigns the speed received via softweare serial port
+        botDirection = botDir;               // Assigns the direction received via software serial port
+        speed = botSpeed;               // Assigns the speed received via software serial port
         newData = false;                     // Reset the new data flag
         Serial.println(botDirection);        // Print new direction and speed
         Serial.println(speed);
@@ -406,14 +406,17 @@ Image 1: App Designer user interface.
 
 Image 2-5: App Block Window
 
-For the App Block Window, the flow firsts starts with initializing everything to begin the process. After the variables have been initialized, the next block allows the initialization of the code sequence to happen when the button "initialize" is clicked. After that, the input position of forward, backward, left, and right are allowed to be selected via the app designer user interface. In these blocks, once the direction is set, the speed input in the user interface is read to get the car to move at a designated speed of slow, medium, or high, depending on the position of the slider. When "Stop" is clicked, then the car will stop moving. For the remaining code, we did not get it to work, nor did we complete the required steps. Time remaining for the lab cane to a close when we reached this point, so we were unable to finish and test our new app design.  
+For the App Block Window, the flow first starts with initializing everything to begin the process. After the variables have been initialized, the next block allows the initialization of the code sequence to happen when the button "Initialize" is clicked. After that, the input position of forward, backward, left, and right is allowed to be selected via the app designer user interface. In these blocks, once the direction is set, the speed input in the user interface is read to get the car to move at a designated speed of slow, medium, or high, depending on the position of the slider. When "Stop" is clicked, the car will stop moving. 
+
+For the remaining code to enable a Bluetooth connection, we did not get it to work, nor did we complete the required steps. The time remaining for the lab came to a close when we reached this point, so we were unable to finish and test our new app design with Bluetooth capability.  
 
 # Discussion
 
 **Discussion Question: __In a previous lab, we found out the minimum speed that will move the motors.
 What is the minimum speed that will move the complete car?__**
-When testing speeds with the car, we found that the minimum value input required for our build to be 65. The added weight and friction due to the extra components on the car make the needed speed for the build to be significantly higher than just the motor itself. 
+
+When testing speeds with the car, we found that the minimum value input required for our fully built car was 65. The added weight and friction due to the extra components on the car make the needed speed for the build to be significantly higher than just the motor itself. 
 
 
 # Conclusion
-In conclusion, using the app can allow us to quickly make a usable interface accessed through the smartphone. Although we did not complete the full bluetooth app connection, we can identify how using the MIT app inventor could be greatly beneficial in making an easy to use interface for the car and future project designs. In the user interface for the app, a label described as "ListPicker1" was added for the bluetooth connection, but it is unclear what exactly this label is used for since it remained unnamed. Being more precise with naming and organization is something that we will have to take into greater consideration. 
+In conclusion, using the app can allow us to quickly make a usable interface accessed through the smartphone. Although we did not complete the full Bluetooth app connection, we can identify how using the MIT App Inventor could be greatly beneficial in making an easy-to-use interface for the car and future project designs. In the user interface for the app, a label described as "ListPicker1" was added for the Bluetooth connection, but it is unclear what exactly this label is used for since it remained unnamed. Being more precise with naming and organization is something that we will have to take into greater consideration. Better organization and naming will create an easier workflow for us to follow for future projects.
