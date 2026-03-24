@@ -408,6 +408,9 @@ Image 2-5: App Block Window
 
 For the App Block Window, the flow first starts with initializing everything to begin the process. After the variables have been initialized, the next block allows the initialization of the code sequence to happen when the button "Initialize" is clicked. After that, the input position of forward, backward, left, and right is allowed to be selected via the app designer user interface. In these blocks, once the direction is set, the speed input in the user interface is read to get the car to move at a designated speed of slow, medium, or high, depending on the position of the slider. When "Stop" is clicked, the car will stop moving. 
 
+Link to the app we created:
+https://github.com/TrevorFryman/BAE305-SP26-Lab7/blob/d6ba02c43e49e3333f3d0f5f2ec0a930b4c44632/FryBakerOmega.aia
+
 For the remaining code to enable a Bluetooth connection, we did not get it to work, nor did we complete the required steps. The time remaining for the lab came to a close when we reached this point, so we were unable to finish and test our new app design with Bluetooth capability.  
 
 # Discussion
