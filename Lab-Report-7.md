@@ -6,6 +6,8 @@ Date Submitted: March 23rd, 2026
 
 # Introduction
 
+In this lab, you will use the combined code you have gathered throughout the last few labs and transfer it into your very own app!
+With the help of MIT App Developer, you will create a code that allows your robot to be controlled on an app by a serial port from the robot to a andriod phone. This will be taken a step further by giving your robot a Bluetooth connection feature!
 ## Materials
 * SparkFun Inventor's Kit
 >* RedBoard
